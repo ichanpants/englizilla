@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useL } from "../i18n";
 import { hasBackend } from "../lib/supabase";
-import { registerStudent, signIn } from "../lib/auth";
+import { registerStudent } from "../lib/auth";
 import { Mascot3D } from "../components/ui/Brand";
 import { Btn } from "../components/ui/Btn";
 import { PublicNav } from "../components/PublicNav";
 
 const field = "mt-1 w-full rounded-xl border-2 border-forest/20 bg-white px-4 py-3 font-bold text-ink focus:border-brand";
 
-export function RegisterStudent({ go, onLogin }) {
+export function RegisterStudent({ go }) {
   const { t } = useL();
   const [name, setName] = useState("");
   const [p1, setP1] = useState("");
@@ -32,14 +32,6 @@ export function RegisterStudent({ go, onLogin }) {
     if (r.error) return fail(r.error.includes("terlalu banyak") ? t("Banyak yang mendaftar sekarang. Coba lagi beberapa menit lagi.", "Many people are signing up right now. Please try again in a few minutes.") : t("Registrasi belum berhasil. Coba lagi, atau tanya admin lewat WhatsApp.", "Sign-up did not work. Please try again, or ask the admin on WhatsApp."));
     setDone({ nis: r.nis });
   };
-  const enter = async () => {
-    setBusy(true);
-    const error = await signIn(done.nis, p1, true);
-    setBusy(false);
-    if (error) return go("login");
-    onLogin("student");
-  };
-
   return (
     <div className="min-h-screen bg-cream dots">
       <PublicNav go={go} active="register" />
@@ -50,10 +42,10 @@ export function RegisterStudent({ go, onLogin }) {
           <div className="card p-6 sm:p-8 text-center pop">
             <Mascot3D className="w-28 h-28 mx-auto" />
             <h1 className="font-display font-bold text-forest text-3xl mt-1">{t("Registrasi berhasil!", "You're registered!")}</h1>
-            <p className="font-semibold text-ink/70 mt-2">{t("Ini Nomor Induk Siswa kamu. Dipakai untuk masuk, jadi catat dan simpan baik-baik.", "This is your Student ID. You use it to sign in, so write it down and keep it safe.")}</p>
+            <p className="font-semibold text-ink/70 mt-2">{t("Ini Nomor Induk Siswa kamu. Dipakai untuk masuk, jadi catat dan simpan baik-baik. Admin akan mencocokkan datamu dengan daftar siswa, lalu menyetujui akunmu. Setelah disetujui, kamu bisa masuk dan belajar.", "This is your Student ID. You use it to sign in, so write it down and keep it safe. The admin will match your details with the student list and approve your account. Once approved, you can sign in and learn.")}</p>
             <p className="mt-4 inline-block rounded-2xl bg-mint border-2 border-forest/15 px-6 py-3 font-display font-bold text-forest text-5xl tracking-wider" aria-label={t("Nomor Induk Siswa", "Student ID")}>{done.nis}</p>
             <p className="mt-3 text-sm font-bold text-ink/60">{t("Tips: foto atau screenshot layar ini.", "Tip: take a photo or screenshot of this screen.")}</p>
-            <Btn tone="orange" size="lg" className="w-full mt-6" onClick={enter} disabled={busy}>{busy ? t("Tunggu sebentar…", "One moment…") : t("Masuk dan mulai belajar", "Sign in and start learning")}</Btn>
+            <Btn tone="orange" size="lg" className="w-full mt-6" onClick={() => go("login")}>{t("Ke halaman masuk", "Go to sign in")}</Btn>
           </div>
         ) : (
           <>

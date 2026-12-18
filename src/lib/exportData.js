@@ -21,7 +21,7 @@ const date = (v) => (v ? { value: new Date(v), format: "dd/mm/yyyy" } : { value:
 export async function exportStudentsXlsx(lang = "id") {
   const L = lang === "en" ? 1 : 0;
   const [profiles, links, progress, attempts] = await Promise.all([
-    fetchAll("profiles", "id, role, full_name, username, nis, level_n, created_at", "created_at"),
+    fetchAll("profiles", "id, role, full_name, username, nis, level_n, approved, created_at", "created_at"),
     fetchAll("parent_children", "parent_id, child_id", "parent_id"),
     fetchAll("lesson_progress", "user_id, lessons_done", "user_id"),
     fetchAll("test_attempts", "user_id, kind, level_n, unit_n, score, total, created_at", "created_at"),
@@ -32,10 +32,10 @@ export async function exportStudentsXlsx(lang = "id") {
   const doneOf = (id) => progress.filter((r) => r.user_id === id).reduce((a, r) => a + r.lessons_done, 0);
   const lastTest = (id) => attempts.filter((a) => a.user_id === id).at(-1);
 
-  const H = L ? ["Student ID", "Name", "Username", "Level", "Parent / guardian", "Registered", "Lessons done", "Last test", "Last test date"] : ["No. Induk", "Nama", "Username", "Level", "Orang tua / wali", "Tanggal daftar", "Pelajaran selesai", "Tes terakhir", "Tanggal tes terakhir"];
+  const H = L ? ["Student ID", "Name", "Username", "Level", "Status", "Parent / guardian", "Registered", "Lessons done", "Last test", "Last test date"] : ["No. Induk", "Nama", "Username", "Level", "Status", "Orang tua / wali", "Tanggal daftar", "Pelajaran selesai", "Tes terakhir", "Tanggal tes terakhir"];
   const sheetStudents = [H.map(head), ...students.map((s) => {
     const lt = lastTest(s.id);
-    return [txt(s.nis), txt(s.full_name), txt(s.username), { value: s.level_n }, txt(parentsOf(s.id)), date(s.created_at), { value: doneOf(s.id) }, txt(lt ? `${KIND[lt.kind][L]}: ${lt.score}/${lt.total}` : ""), date(lt?.created_at)];
+    return [txt(s.nis), txt(s.full_name), txt(s.username), { value: s.level_n }, txt(s.approved ? (L ? "Approved" : "Disetujui") : (L ? "Pending" : "Menunggu")), txt(parentsOf(s.id)), date(s.created_at), { value: doneOf(s.id) }, txt(lt ? `${KIND[lt.kind][L]}: ${lt.score}/${lt.total}` : ""), date(lt?.created_at)];
   })];
 
   const H2 = L ? ["Student ID", "Name", "Test type", "Level", "Unit", "Score", "Out of", "Percent", "Date"] : ["No. Induk", "Nama", "Jenis tes", "Level", "Unit", "Skor", "Dari", "Persen", "Tanggal"];
@@ -48,7 +48,7 @@ export async function exportStudentsXlsx(lang = "id") {
   const { default: writeExcelFile } = await import("write-excel-file/browser");
   const stamp = new Date().toISOString().slice(0, 10);
   await writeExcelFile([
-    { sheet: L ? "Students" : "Siswa", data: sheetStudents, columns: [{ width: 12 }, { width: 28 }, { width: 16 }, { width: 8 }, { width: 30 }, { width: 14 }, { width: 18 }, { width: 26 }, { width: 20 }] },
+    { sheet: L ? "Students" : "Siswa", data: sheetStudents, columns: [{ width: 12 }, { width: 28 }, { width: 16 }, { width: 8 }, { width: 12 }, { width: 30 }, { width: 14 }, { width: 18 }, { width: 26 }, { width: 20 }] },
     { sheet: L ? "Test history" : "Riwayat Tes", data: sheetTests, columns: [{ width: 12 }, { width: 28 }, { width: 16 }, { width: 8 }, { width: 8 }, { width: 8 }, { width: 8 }, { width: 10 }, { width: 14 }] },
   ]).toFile(`Englizilla-data-siswa-${stamp}.xlsx`);
   return students.length;

@@ -40,6 +40,6 @@ export async function signUpParent(name, email, password) {
 export const signOut = () => supabase.auth.signOut();
 
 export async function fetchProfile(userId) {
-  const { data, error } = await supabase.from("profiles").select("id, role, full_name, username, nis, level_n").eq("id", userId).maybeSingle();
+  const { data, error } = await supabase.from("profiles").select("id, role, full_name, username, nis, level_n, approved").eq("id", userId).maybeSingle();
   return error ? null : data;
 }

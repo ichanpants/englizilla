@@ -22,7 +22,7 @@ export function Staff({ me, logout, goHome, toast }) {
   const [tab, setTab] = useState("users");
 
   const load = async () => {
-    const { data, error } = await supabase.from("profiles").select("id, role, full_name, username, nis, level_n, created_at").order("created_at", { ascending: false });
+    const { data, error } = await supabase.from("profiles").select("id, role, full_name, username, nis, level_n, approved, created_at").order("created_at", { ascending: false });
     if (error) setErr(true); else { setErr(false); setRows(data); }
   };
   useEffect(() => { load(); }, []);
@@ -49,6 +49,12 @@ export function Staff({ me, logout, goHome, toast }) {
     const { error } = await supabase.rpc("admin_link_parent", { p_email: em, p_nis: r.nis });
     toast(error ? t("Gagal menautkan. Pastikan email orang tua sudah terdaftar sebagai akun orang tua.", "Could not link. Make sure the parent email is registered as a parent account.") : t("Orang tua tertaut ke siswa.", "Parent linked to the student."), error ? "d" : "g");
   };
+  const approve = (r, ok) => rpc("admin_set_approved", { target: r.id, ok }, ok ? t(`${r.full_name} disetujui.`, `${r.full_name} approved.`) : t("Persetujuan dicabut.", "Approval revoked."));
+  const reject = (r) => {
+    if (!window.confirm(t(`Tolak dan hapus pendaftaran ${r.full_name} (${r.nis})? Ini tidak bisa dibatalkan.`, `Reject and delete the registration of ${r.full_name} (${r.nis})? This cannot be undone.`))) return;
+    rpc("admin_reject_student", { target: r.id }, t("Pendaftaran ditolak.", "Registration rejected."));
+  };
+  const pending = (rows || []).filter((x) => x.role === "student" && x.approved === false);
   const count = (r) => (rows || []).filter((x) => x.role === r).length;
 
   return (
@@ -81,6 +87,22 @@ export function Staff({ me, logout, goHome, toast }) {
           ))}
         </div>
 
+        {tab === "users" && isAdmin && pending.length > 0 && (
+          <section className="card p-4 sm:p-5 mb-4 !border-orange/50 bg-[#FFF3EA]" aria-label={t("Menunggu persetujuan", "Pending approval")}>
+            <h2 className="font-display font-bold text-forest text-xl">{t(`Menunggu persetujuan (${pending.length})`, `Pending approval (${pending.length})`)}</h2>
+            <p className="text-sm font-bold text-ink/65">{t("Cocokkan nama dengan daftar siswa Englizilla, lalu setujui. Tolak kalau bukan siswa.", "Match the name with the Englizilla student list, then approve. Reject if not a student.")}</p>
+            <ul className="mt-3 divide-y-2 divide-orange/20">
+              {pending.map((r) => (
+                <li key={r.id} className="py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <div className="min-w-0 flex-1 basis-48"><p className="font-display font-semibold text-forest truncate">{r.full_name}</p><p className="text-sm font-bold text-ink/60">{r.nis} · {new Date(r.created_at).toLocaleDateString(lang === "en" ? "en-US" : "id-ID", { day: "numeric", month: "short", year: "numeric" })}</p></div>
+                  <Btn tone="green" size="sm" onClick={() => approve(r, true)}><Icon n="check" className="w-4 h-4" sw={3.5} />{t("Setujui", "Approve")}</Btn>
+                  <Btn tone="white" size="sm" onClick={() => reject(r)}>{t("Tolak", "Reject")}</Btn>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {tab === "bank" && <QuestionBank toast={toast} />}
 
         {tab === "users" && <div className="card p-4 sm:p-5">
@@ -104,6 +126,8 @@ export function Staff({ me, logout, goHome, toast }) {
                       {Object.keys(ROLES).map((k) => <option key={k} value={k}>{ROLES[k][L]}</option>)}
                     </select>
                   ) : <span className="chip rounded-full bg-mint border-2 border-forest/10 px-3 py-1 font-bold text-forest text-sm">{ROLES[r.role]?.[L]}</span>}
+                  {r.role === "student" && r.approved === false && <span className="chip rounded-full bg-[#FFE8DC] border-2 border-orange/30 px-3 py-1 font-bold text-[#8A3A07] text-sm">{t("Menunggu", "Pending")}</span>}
+                  {isAdmin && r.role === "student" && r.approved && <Btn tone="white" size="sm" onClick={() => approve(r, false)}>{t("Cabut", "Revoke")}</Btn>}
                   {isAdmin && r.role === "student" && r.nis && <Btn tone="white" size="sm" onClick={() => linkParent(r)}>{t("Tautkan ortu", "Link parent")}</Btn>}
                   {isAdmin && r.id !== me.id && <Btn tone="white" size="sm" onClick={() => resetPw(r)}>{t("Reset sandi", "Reset password")}</Btn>}
                   {r.role === "student" && (isAdmin
