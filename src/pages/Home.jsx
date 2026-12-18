@@ -11,7 +11,7 @@ import { Modal } from "../components/ui/Modal";
 import { WaFloat } from "../components/WaFloat";
 import { ClassModal } from "../components/ClassModal";
 import { PublicNav } from "../components/PublicNav";
-import { Gallery } from "../components/Gallery";
+import { PhotoCollage } from "../components/Gallery";
 import { Footer } from "../components/Footer";
 
 export function Home({ go, demoParent }) {
@@ -37,12 +37,18 @@ export function Home({ go, demoParent }) {
       units: "" },
   ];
   const L = lang === "en" ? 1 : 0;
+  const highlights = [
+    { i: "book", t: t("Tujuh level, dari Pre-Starter sampai Sky Learner") },
+    { i: "mic", t: t("Latihan Reading, Listening, Speaking, Writing, dan Grammar") },
+    { i: "clock", t: t("Placement test gratis, 10 soal sekitar 6 menit") },
+    { i: "eye", t: t("Orang tua bisa memantau progres belajar anak") },
+  ];
   const checks = [t("10 soal, sekitar 6 menit"), t("Hasil langsung keluar"), t("Tanpa daftar")];
   return (
     <div>
       <PublicNav go={go} active="home" />
       <section className="dots">
-        <div className="max-w-5xl mx-auto px-4 pt-8 pb-12 md:pt-14 md:pb-16 grid md:grid-cols-[1.1fr_.9fr] gap-6 items-center">
+        <div className="max-w-5xl mx-auto px-4 pt-8 pb-12 md:pt-14 md:pb-16 grid md:grid-cols-[1fr_1fr] gap-10 md:gap-6 items-center">
           <div className="rise">
             <span className="inline-flex items-center gap-2 bg-white border-2 border-forest/15 rounded-full px-3 py-1 text-sm font-bold text-forest"><Icon n="star" className="w-4 h-4 text-orange" />{t("Belajar Bahasa Inggris yang bikin ketagihan")}</span>
             <h1 className="mt-4 font-display font-bold text-forest text-[2.6rem] leading-[1.02] sm:text-6xl">
@@ -58,13 +64,18 @@ export function Home({ go, demoParent }) {
               {checks.map((c) => <li key={c} className="flex items-center gap-1.5"><span className="w-5 h-5 rounded-full bg-brand text-white grid place-items-center"><Icon n="check" className="w-3 h-3" sw={3.5} /></span>{c}</li>)}
             </ul>
           </div>
-          <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute inset-4 rounded-[3rem] bg-mint border-2 border-forest/10 rotate-3" />
-            <div className="absolute inset-4 rounded-[3rem] bg-brand/15 -rotate-3" />
-            <div className="relative float px-10 pt-6"><Mascot3D className="w-full h-auto drop-shadow-[0_14px_0_rgba(11,107,58,.12)]" /></div>
-            <div className="absolute top-6 -left-1 sm:-left-4 bg-white card px-3 py-2 !rounded-2xl pop flex items-center gap-2" style={{ animationDelay: ".3s" }}><Icon n="flame" className="w-5 h-5 text-orange" /><span className="font-display font-semibold text-forest text-sm">{t("7 hari beruntun")}</span></div>
-            <div className="absolute bottom-10 -right-1 sm:-right-4 bg-white card px-3 py-2 !rounded-2xl pop flex items-center gap-2" style={{ animationDelay: ".5s" }}><Icon n="star" className="w-5 h-5 text-sun" /><span className="font-display font-semibold text-forest text-sm">+25 XP</span></div>
+          <div className="relative min-w-0 order-first md:order-none mb-6 md:mb-0" id="galeri">
+            <PhotoCollage />
+            <Mascot3D className="pointer-events-none absolute -bottom-8 -left-3 sm:-left-6 w-20 sm:w-28 h-auto float drop-shadow-[0_8px_0_rgba(11,107,58,.15)]" />
           </div>
+        </div>
+        <div className="max-w-5xl mx-auto px-4 pb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {highlights.map((x) => (
+            <div key={x.i} className="card p-4 flex items-center gap-3">
+              <span className="w-11 h-11 shrink-0 rounded-2xl bg-mint text-forest grid place-items-center"><Icon n={x.i} className="w-6 h-6" /></span>
+              <p className="font-bold text-forest leading-snug">{x.t}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -136,7 +147,6 @@ export function Home({ go, demoParent }) {
         </div>
       </section>
 
-      <Gallery />
 
       <section className="max-w-5xl mx-auto px-4 pt-12">
         <div className="rounded-[2rem] border-2 border-dashed border-orange bg-white p-6 sm:p-8">

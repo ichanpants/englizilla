@@ -28,8 +28,8 @@ export function LangSwitch() {
   const { lang, setLang } = useL();
   return (
     <div className="lang" role="group" aria-label="Language / Bahasa">
-      <button aria-pressed={lang === "id"} onClick={() => setLang("id")} aria-label="Bahasa Indonesia" className="inline-flex items-center gap-1.5"><FlagID />ID</button>
-      <button aria-pressed={lang === "en"} onClick={() => setLang("en")} aria-label="English" className="inline-flex items-center gap-1.5"><FlagEN />EN</button>
+      <button aria-pressed={lang === "id"} onClick={() => setLang("id")} aria-label="Bahasa Indonesia" className="inline-flex items-center gap-1.5"><FlagID /><span className="hidden sm:inline">ID</span></button>
+      <button aria-pressed={lang === "en"} onClick={() => setLang("en")} aria-label="English" className="inline-flex items-center gap-1.5"><FlagEN /><span className="hidden sm:inline">EN</span></button>
     </div>
   );
 }

@@ -147,7 +147,6 @@ export const EN = {
   "Contoh materi": "Sample content",
   "Lihat Demo Dashboard Orang Tua": "View the Parent Dashboard Demo",
   "Hubungi admin lewat WhatsApp": "Contact the admin on WhatsApp",
-  "Prototipe dengan data contoh.": "Prototype with sample data.",
   "Siswa": "Student",
   "Orang Tua": "Parent",
   "Selamat datang!": "Welcome!",
@@ -180,4 +179,7 @@ export const EN = {
   "Ikuti Kami": "Follow Us",
   "Level": "Levels",
   "Semua hak dilindungi.": "All rights reserved.",
+  "Tujuh level, dari Pre-Starter sampai Sky Learner": "Seven levels, from Pre-Starter to Sky Learner",
+  "Placement test gratis, 10 soal sekitar 6 menit": "Free placement test, 10 questions in about 6 minutes",
+  "Orang tua bisa memantau progres belajar anak": "Parents can follow their child’s progress",
 };
