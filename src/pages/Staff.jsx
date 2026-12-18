@@ -1,0 +1,86 @@
+import { useEffect, useState } from "react";
+import { useL } from "../i18n";
+import { supabase } from "../lib/supabase";
+import { Icon } from "../components/ui/Icon";
+import { Brand } from "../components/ui/Brand";
+import { LangSwitch } from "../components/ui/LangSwitch";
+import { Btn } from "../components/ui/Btn";
+
+const ROLES = { student: ["Siswa", "Student"], parent: ["Orang tua", "Parent"], teacher: ["Guru", "Teacher"], admin: ["Admin", "Admin"] };
+
+// Panel guru/admin. Sementara: daftar pengguna + ubah peran/level (khusus admin).
+// Berikutnya: kelola bank soal dan materi.
+export function Staff({ me, logout, goHome, toast }) {
+  const { t, lang } = useL();
+  const L = lang === "en" ? 1 : 0;
+  const isAdmin = me.role === "admin";
+  const [rows, setRows] = useState(null);
+  const [err, setErr] = useState(false);
+
+  const load = async () => {
+    const { data, error } = await supabase.from("profiles").select("id, role, full_name, username, level_n, created_at").order("created_at", { ascending: false });
+    if (error) setErr(true); else { setErr(false); setRows(data); }
+  };
+  useEffect(() => { load(); }, []);
+
+  const rpc = async (fn, args, okMsg) => {
+    const { error } = await supabase.rpc(fn, args);
+    if (error) toast(t("Gagal menyimpan.", "Could not save."), "d"); else { toast(okMsg, "g"); load(); }
+  };
+  const count = (r) => (rows || []).filter((x) => x.role === r).length;
+
+  return (
+    <div className="min-h-screen bg-cream pb-12">
+      <header className="sticky top-0 z-30 bg-cream/90 backdrop-blur border-b-2 border-forest/10">
+        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+          <Brand onClick={goHome} />
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <LangSwitch />
+            <Btn tone="white" size="sm" onClick={logout} aria-label={t("Keluar")}><Icon n="out" className="w-4 h-4" /><span className="hidden sm:inline">{t("Keluar")}</span></Btn>
+          </div>
+        </div>
+      </header>
+      <main className="max-w-5xl mx-auto px-4 py-6">
+        <section className="rounded-[2rem] bg-brand text-white p-5 sm:p-7 shadow-[0_6px_0_0_#0B6B3A] mb-6">
+          <p className="font-display font-semibold text-white/90">{isAdmin ? "Admin" : t("Guru", "Teacher")}</p>
+          <h1 className="font-display font-bold text-3xl sm:text-4xl leading-tight">{t(`Halo, ${me.full_name || "tim Englizilla"}`, `Hello, ${me.full_name || "Englizilla team"}`)}</h1>
+          <p className="mt-2 font-semibold text-white/90">{t("Panel pengelolaan. Bank soal dan materi menyusul di tahap berikutnya.", "Management panel. The question bank and materials come next.")}</p>
+        </section>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          {Object.keys(ROLES).map((r) => (
+            <div key={r} className="card p-4 text-center"><p className="font-display font-bold text-forest text-3xl">{rows ? count(r) : "–"}</p><p className="font-bold text-ink/70 text-sm">{ROLES[r][L]}</p></div>
+          ))}
+        </div>
+
+        <div className="card p-4 sm:p-5">
+          <h2 className="font-display font-bold text-forest text-xl mb-3">{t("Pengguna", "Users")}</h2>
+          {err && <p className="font-extrabold text-[#B8470A]" role="alert">{t("Data pengguna tidak bisa dimuat.", "Could not load users.")}</p>}
+          {!rows && !err && <p className="font-bold text-ink/60">{t("Memuat…", "Loading…")}</p>}
+          {rows && (
+            <ul className="divide-y-2 divide-forest/10">
+              {rows.map((r) => (
+                <li key={r.id} className="py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <div className="min-w-0 flex-1 basis-48">
+                    <p className="font-display font-semibold text-forest truncate">{r.full_name || r.username || t("(tanpa nama)", "(no name)")}</p>
+                    <p className="text-sm font-bold text-ink/60 truncate">{r.username ? `@${r.username}` : ROLES[r.role]?.[L]}</p>
+                  </div>
+                  {isAdmin && r.id !== me.id ? (
+                    <select aria-label={t("Peran", "Role")} value={r.role} onChange={(e) => rpc("admin_set_role", { target: r.id, new_role: e.target.value }, t("Peran diperbarui.", "Role updated."))} className="rounded-xl border-2 border-forest/20 bg-white px-3 py-2 font-bold text-ink">
+                      {Object.keys(ROLES).map((k) => <option key={k} value={k}>{ROLES[k][L]}</option>)}
+                    </select>
+                  ) : <span className="chip rounded-full bg-mint border-2 border-forest/10 px-3 py-1 font-bold text-forest text-sm">{ROLES[r.role]?.[L]}</span>}
+                  {r.role === "student" && (isAdmin
+                    ? <select aria-label="Level" value={r.level_n} onChange={(e) => rpc("admin_set_level", { target: r.id, new_level: Number(e.target.value) }, t("Level diperbarui.", "Level updated."))} className="rounded-xl border-2 border-forest/20 bg-white px-3 py-2 font-bold text-ink">
+                        {[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>Level {n}</option>)}
+                      </select>
+                    : <span className="font-bold text-ink/70 text-sm">Level {r.level_n}</span>)}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}

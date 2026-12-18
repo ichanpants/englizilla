@@ -4,3 +4,5 @@ dist
 .env.local
 _orig
 .claude
+
+supabase/seed.local.sql

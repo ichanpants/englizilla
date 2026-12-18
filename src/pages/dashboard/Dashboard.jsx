@@ -11,8 +11,9 @@ import { LearnTab } from "./LearnTab";
 import { OlympiadTab } from "./OlympiadTab";
 import { ParentSummary } from "./ParentSummary";
 
-export function Dashboard({ s, setS, toast, logout, goHome }) {
+export function Dashboard({ s, setS, toast, logout, goHome, who }) {
   const { t } = useL();
+  const name = who || "Kayla";
   const parent = s.session === "parent";
   const tabs = parent ? [{ id: "summary", t: t("Ringkasan"), i: "chart" }, { id: "learn", t: t("Peta Belajar"), i: "book" }] : [{ id: "learn", t: t("Belajar"), i: "book" }, { id: "oly", t: t("Lomba"), i: "trophy" }];
   const [tab, setTab] = useState(tabs[0].id);
@@ -52,10 +53,10 @@ export function Dashboard({ s, setS, toast, logout, goHome }) {
           <div className="absolute inset-0 dots opacity-30" />
           <div className="relative grid grid-cols-[1fr_auto] gap-3 items-center">
             <div>
-              <p className="font-display font-semibold text-white/90">{parent ? t("Mode Orang Tua") : t("Hai, Kayla!")}<span className="text-white/80"> · Level {CUR.n} {CUR.id} ({CUR.cefr})</span></p>
-              <h1 className="font-display font-bold text-3xl sm:text-4xl leading-tight">{parent ? t("Halo, Bunda Kayla") : ai >= 0 ? t(`Lanjut ${uName(UNITS[ai])}`, `Continue ${uName(UNITS[ai])}`) : t("Kamu hebat!")}</h1>
+              <p className="font-display font-semibold text-white/90">{parent ? t("Mode Orang Tua") : t(`Hai, ${name}!`, `Hi, ${name}!`)}<span className="text-white/80"> · Level {CUR.n} {CUR.id} ({CUR.cefr})</span></p>
+              <h1 className="font-display font-bold text-3xl sm:text-4xl leading-tight">{parent ? t(`Halo, ${who ? name : "Bunda Kayla"}`, `Hello, ${who ? name : "Kayla's Mom"}`) : ai >= 0 ? t(`Lanjut ${uName(UNITS[ai])}`, `Continue ${uName(UNITS[ai])}`) : t("Kamu hebat!")}</h1>
               <div className="mt-4 max-w-sm">
-                <div className="flex justify-between text-sm font-extrabold mb-1"><span>{parent ? t("Progres Kayla") : t("Progres belajarmu")}</span><span>{pct}%</span></div>
+                <div className="flex justify-between text-sm font-extrabold mb-1"><span>{parent ? t(`Progres ${who ? "anak" : "Kayla"}`, `${who ? "Child's" : "Kayla's"} progress`) : t("Progres belajarmu")}</span><span>{pct}%</span></div>
                 <div className="h-3.5 rounded-full bg-white/30 overflow-hidden"><div className="h-full rounded-full bg-white transition-all duration-700" style={{ width: `${pct}%` }} /></div>
               </div>
             </div>
