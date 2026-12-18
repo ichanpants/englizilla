@@ -26,3 +26,10 @@ Dibaca di `src/config.js`. Selama belum diisi, tombol WhatsApp memakai nomor pla
 | `index.css` | Gaya tactile, animasi, dan layer Tailwind |
 
 Gambar ada di `public/assets` (`logo-2d`, `mascot-3d`, `wordmark`, `lockup-white`, semua `.webp`).
+
+## Backend (Supabase)
+
+Konfigurasi ada di `.env.local` (lihat `.env.example`). Skema database dan aturan akses ada di
+`supabase/schema.sql`: jalankan sekali di Supabase Dashboard, SQL Editor. Hanya kunci
+publishable/anon yang dipakai di aplikasi. Kunci `service_role` tidak boleh masuk repo.
+Tanpa konfigurasi, aplikasi berjalan dalam mode demo dengan data contoh di browser.
