@@ -48,7 +48,7 @@ export function Home({ go, demoParent }) {
     <div>
       <PublicNav go={go} active="home" />
       <section className="dots">
-        <div className="max-w-5xl mx-auto px-4 pt-8 pb-12 md:pt-14 md:pb-16 grid md:grid-cols-[1fr_1fr] gap-10 md:gap-6 items-center">
+        <div className="pt-8 pb-12 md:pt-14 md:pb-16 px-4 md:pr-0 md:pl-[max(1rem,calc((100%-72rem)/2))] grid md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-10 md:gap-8 items-center">
           <div className="rise">
             <span className="inline-flex items-center gap-2 bg-white border-2 border-forest/15 rounded-full px-3 py-1 text-sm font-bold text-forest"><Icon n="star" className="w-4 h-4 text-orange" />{t("Belajar Bahasa Inggris yang bikin ketagihan")}</span>
             <h1 className="mt-4 font-display font-bold text-forest text-[2.6rem] leading-[1.02] sm:text-6xl">
@@ -64,12 +64,12 @@ export function Home({ go, demoParent }) {
               {checks.map((c) => <li key={c} className="flex items-center gap-1.5"><span className="w-5 h-5 rounded-full bg-brand text-white grid place-items-center"><Icon n="check" className="w-3 h-3" sw={3.5} /></span>{c}</li>)}
             </ul>
           </div>
-          <div className="relative min-w-0 order-first md:order-none mb-6 md:mb-0" id="galeri">
+          <div className="relative min-w-0 order-first md:order-none -mx-4 md:mx-0 mb-6 md:mb-0 scroll-mt-24" id="galeri">
             <PhotoCollage />
             <Mascot3D className="pointer-events-none absolute -bottom-8 -left-3 sm:-left-6 w-20 sm:w-28 h-auto float drop-shadow-[0_8px_0_rgba(11,107,58,.15)]" />
           </div>
         </div>
-        <div className="max-w-5xl mx-auto px-4 pb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="max-w-6xl mx-auto px-4 pb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {highlights.map((x) => (
             <div key={x.i} className="card p-4 flex items-center gap-3">
               <span className="w-11 h-11 shrink-0 rounded-2xl bg-mint text-forest grid place-items-center"><Icon n={x.i} className="w-6 h-6" /></span>
@@ -79,7 +79,7 @@ export function Home({ go, demoParent }) {
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 pt-12" id="kelas">
+      <section className="max-w-6xl mx-auto px-4 pt-12 scroll-mt-16" id="kelas">
         <h2 className="font-display font-bold text-forest text-3xl sm:text-4xl">{t("Pilih kelasmu")}</h2>
         <p className="mt-2 font-semibold text-ink/70 max-w-xl">{t("Kelas Bahasa Inggris tersedia dalam tiga pilihan. Kelas lain bisa didaftarkan lewat admin.")}</p>
         <div className="mt-6 grid gap-3">
@@ -103,7 +103,7 @@ export function Home({ go, demoParent }) {
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 py-12" id="levels">
+      <section className="max-w-6xl mx-auto px-4 py-12 scroll-mt-16" id="levels">
         <h2 className="font-display font-bold text-forest text-3xl sm:text-4xl">{t("Tujuh level, satu jalur naik")}</h2>
         <p className="mt-2 font-semibold text-ink/70 max-w-xl">{t("Terinspirasi Cambridge English Young Learners dan CEFR. Setiap pelajar mulai dari level yang pas.")}</p>
         <div className="mt-8 grid gap-8">
@@ -133,7 +133,7 @@ export function Home({ go, demoParent }) {
       </section>
 
       <section className="bg-mint border-y-2 border-forest/10">
-        <div className="max-w-5xl mx-auto px-4 py-12">
+        <div className="max-w-6xl mx-auto px-4 py-12">
           <h2 className="font-display font-bold text-forest text-3xl sm:text-4xl">{t("Cara belajar di Englizilla")}</h2>
           <p className="mt-2 font-semibold text-ink/70 max-w-xl">{t("Pilih jalurmu. Orang tua bisa ikut memantau dari dashboard khusus.")}</p>
           <div className="mt-8 grid sm:grid-cols-2 gap-5">
@@ -148,7 +148,7 @@ export function Home({ go, demoParent }) {
       </section>
 
 
-      <section className="max-w-5xl mx-auto px-4 pt-12">
+      <section className="max-w-6xl mx-auto px-4 pt-12">
         <div className="rounded-[2rem] border-2 border-dashed border-orange bg-white p-6 sm:p-8">
           <span className="inline-flex items-center gap-1.5 bg-sun text-[#5A3F00] rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wider"><Icon n="gift" className="w-4 h-4" />{t("Segera hadir 2027")}</span>
           <h2 className="mt-3 font-display font-bold text-forest text-3xl">{t("Toko printable Englizilla")}</h2>
@@ -158,7 +158,7 @@ export function Home({ go, demoParent }) {
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 py-12">
+      <section className="max-w-6xl mx-auto px-4 py-12">
         <div className="card p-6 sm:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center !bg-forest !border-forest !shadow-[0_6px_0_0_#064a27] text-white">
           <div>
             <h2 className="font-display font-bold text-3xl">{t("Belum tahu mulai dari mana?")}</h2>

@@ -22,7 +22,7 @@ export function Footer({ go, onClass }) {
   const classes = [...ENG_CLASSES, ...OTHER_CLASSES];
   return (
     <footer className="bg-forest text-white">
-      <div className="max-w-5xl mx-auto px-4 pt-12 pb-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1fr]">
+      <div className="max-w-6xl mx-auto px-4 pt-12 pb-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1fr]">
         <div className="flex flex-col items-start gap-4">
           <img src={ASSETS.LOCKUP_WHITE} alt="Englizilla. Bring Out The Best in You!" className="w-44 h-auto" draggable="false" />
           <p className="font-semibold text-white/80 max-w-xs">{t("Belajar bahasa Inggris dengan tutor yang dekat dan latihan yang menyenangkan.")}</p>
@@ -64,7 +64,7 @@ export function Footer({ go, onClass }) {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <div className="max-w-5xl mx-auto px-4 pt-5 pb-20 sm:pb-5 sm:pr-40 flex text-sm font-semibold text-white/65">
+        <div className="max-w-6xl mx-auto px-4 pt-5 pb-20 sm:pb-5 sm:pr-40 flex text-sm font-semibold text-white/65">
           <p>© {new Date().getFullYear()} Englizilla. {t("Semua hak dilindungi.")}</p>
         </div>
       </div>

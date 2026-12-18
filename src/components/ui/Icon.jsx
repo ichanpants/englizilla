@@ -1,5 +1,7 @@
 export function Icon({ n, className = "w-5 h-5", sw = 2.4 }) {
   const P = {
+    menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+    chevron: <path d="M6 9l6 6 6-6" />,
     lock: <><rect x="5" y="11" width="14" height="9" rx="2.5" /><path d="M8 11V8a4 4 0 018 0v3" /></>,
     check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
     play: <path d="M8 5.5v13l11-6.5z" fill="currentColor" />,

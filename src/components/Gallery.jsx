@@ -18,7 +18,7 @@ function Row({ items, reverse, seconds, L }) {
               <img
                 src={`${base}gallery/${g.f}`} alt={dup ? "" : g.alt[L]} width={g.w} height={g.h}
                 decoding="async" draggable="false"
-                className="block h-36 sm:h-44 md:h-56 w-auto rounded-3xl border-2 border-[#D3E8DA] shadow-[0_5px_0_0_#D3E8DA] bg-white"
+                className="block h-36 sm:h-44 md:h-56 lg:h-64 w-auto rounded-3xl border-2 border-[#D3E8DA] shadow-[0_5px_0_0_#D3E8DA] bg-white"
               />
             </li>
           );
