@@ -8,6 +8,7 @@ import { PlacementTest } from "./pages/PlacementTest";
 import { Login } from "./pages/Login";
 import { Staff } from "./pages/Staff";
 import { Privacy } from "./pages/Privacy";
+import { RegisterStudent } from "./pages/RegisterStudent";
 import { Dashboard } from "./pages/dashboard/Dashboard";
 import { Toasts } from "./components/ui/Toasts";
 
@@ -70,10 +71,11 @@ export function App({ boot }) {
       {view === "home" && <Home go={go} demoParent={demoParent} />}
       {view === "test" && <PlacementTest go={go} />}
       {view === "privacy" && <Privacy go={go} />}
+      {view === "register" && <RegisterStudent go={go} onLogin={login} />}
       {view === "login" && <Login go={go} onLogin={login} />}
       {view === "loading" && <div className="min-h-screen bg-cream grid place-items-center font-display font-bold text-forest">{t("Memuat…", "Loading…")}</div>}
       {view === "app" && staff && <Staff me={me} logout={logout} goHome={() => go("home")} toast={toast} />}
-      {view === "app" && !staff && <Dashboard s={{ ...s, session: dashSession }} setS={setS} toast={toast} logout={logout} goHome={() => go("home")} who={firstName} />}
+      {view === "app" && !staff && <Dashboard s={{ ...s, session: dashSession }} setS={setS} toast={toast} logout={logout} goHome={() => go("home")} who={firstName} nis={me?.nis} />}
       <Toasts items={toasts} />
     </LangCtx.Provider>
   );

@@ -15,3 +15,9 @@ export const TIKTOK_URL = INSTAGRAM_URL;
 export const LKP_LABEL = ["LKP Pendidikan Bahasa Inggris Tersertifikasi Resmi", "Officially Certified English Language Course Institution"];
 export const SK_DIKNAS = "SK Diknas 503.421/451/PENDIK/4309.13/2023";
 export const PRIVACY_UPDATED = ["18 Desember 2026", "December 18, 2026"];
+
+// Pengumuman berjalan di atas beranda: [Indonesia, Inggris].
+export const ANNOUNCEMENT = [
+  "Pengumuman untuk siswa/i Englizilla yang lama: yuk registrasi ulang supaya semua data belajar tersimpan rapi dan kamu mendapat Nomor Induk Siswa (contoh: EZ0001).",
+  "Announcement for current Englizilla students: please re-register so your learning data is saved and you get your Student ID (for example: EZ0001).",
+];

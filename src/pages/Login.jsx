@@ -27,7 +27,7 @@ export function Login({ go, onLogin }) {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!u.trim() || !p.trim() || (register && !name.trim())) return fail(register ? t("Lengkapi nama, email, dan kata sandi dulu, ya.", "Please fill in your name, email, and password.") : t("Isi username dan kata sandi dulu, ya."));
+    if (!u.trim() || !p.trim() || (register && !name.trim())) return fail(register ? t("Lengkapi nama, email, dan kata sandi dulu, ya.", "Please fill in your name, email, and password.") : t("Isi Nomor Induk dan kata sandi dulu, ya.", "Please enter your ID and password."));
     if (!hasBackend) return onLogin(role);
     if (register && !agree) return fail(t("Centang persetujuan Kebijakan Privasi dulu, ya.", "Please accept the Privacy Policy first."));
     if (register && p.length < 8) return fail(t("Kata sandi minimal 8 karakter.", "Password must be at least 8 characters."));
@@ -41,7 +41,7 @@ export function Login({ go, onLogin }) {
     }
     const error = await signIn(u, p, student);
     setBusy(false);
-    if (error) return fail(error.message.toLowerCase().includes("confirm") ? t("Email belum dikonfirmasi. Cek kotak masuk emailmu.", "Email not confirmed yet. Check your inbox.") : t("Username/email atau kata sandi salah.", "Wrong username/email or password."));
+    if (error) return fail(error.message.toLowerCase().includes("confirm") ? t("Email belum dikonfirmasi. Cek kotak masuk emailmu.", "Email not confirmed yet. Check your inbox.") : t("Nomor Induk/email atau kata sandi salah.", "Wrong Student ID/email or password."));
     onLogin(role);
   };
 
@@ -67,8 +67,8 @@ export function Login({ go, onLogin }) {
             <label htmlFor="lg-name" className="block mt-5 font-display font-semibold text-forest">{t("Nama lengkap", "Full name")}</label>
             <input id="lg-name" value={name} onChange={(e) => { setName(e.target.value); setMsg(null); }} autoComplete="name" className={field} />
           </>}
-          <label htmlFor="lg-user" className="block mt-5 font-display font-semibold text-forest">{student ? t("Username siswa") : register ? t("Email") : t("Email atau username", "Email or username")}</label>
-          <input id="lg-user" type={student || !register ? "text" : "email"} value={u} onChange={(e) => { setU(e.target.value); setMsg(null); }} autoComplete={student ? "username" : "email"} autoCapitalize="none" className={field} />
+          <label htmlFor="lg-user" className="block mt-5 font-display font-semibold text-forest">{student ? t("Nomor Induk Siswa", "Student ID") : register ? t("Email") : t("Email atau username", "Email or username")}</label>
+          <input id="lg-user" type={student || !register ? "text" : "email"} value={u} onChange={(e) => { setU(e.target.value); setMsg(null); }} autoComplete={student ? "username" : "email"} autoCapitalize={student ? "characters" : "none"} placeholder={student ? "EZ0001" : ""} className={field} />
           <label htmlFor="lg-pass" className="block mt-4 font-display font-semibold text-forest">{t("Kata sandi")}</label>
           <input id="lg-pass" type="password" value={p} onChange={(e) => { setP(e.target.value); setMsg(null); }} autoComplete={register ? "new-password" : "current-password"} className={field} />
           {register && (
@@ -80,7 +80,12 @@ export function Login({ go, onLogin }) {
           {msg && <p className={`mt-3 text-sm font-extrabold ${msg.tone === "ok" ? "text-forest" : "text-[#B8470A]"}`} role={msg.tone === "ok" ? "status" : "alert"}>{msg.text}</p>}
           <Btn tone="orange" size="lg" type="submit" disabled={busy} className="w-full mt-6">{busy ? t("Tunggu sebentar…", "One moment…") : register ? t("Daftar", "Sign up") : t("Masuk")}</Btn>
           {!hasBackend && <p className="mt-4 text-center text-sm font-bold text-forest/60">{t("Mode demo: data sudah terisi, tinggal tekan Masuk.")}</p>}
-          {hasBackend && student && <p className="mt-4 text-center text-sm font-bold text-forest/60">{t("Username dan kata sandi dibuat oleh admin. Lupa? Tanya admin lewat WhatsApp.", "Your username and password come from the admin. Forgot? Ask the admin on WhatsApp.")}</p>}
+          {hasBackend && student && (
+            <div className="mt-4 text-center text-sm font-bold text-forest/70 grid gap-1">
+              <p>{t("Belum punya Nomor Induk?", "No Student ID yet?")}{" "}<button type="button" onClick={() => go("register")} className="font-display font-semibold text-forest underline underline-offset-4 decoration-orange decoration-2">{t("Registrasi di sini", "Register here")}</button></p>
+              <p>{t("Lupa nomor atau kata sandi? Tanya admin lewat WhatsApp.", "Forgot your ID or password? Ask the admin on WhatsApp.")}</p>
+            </div>
+          )}
           {hasBackend && !student && (
             <p className="mt-4 text-center text-sm font-bold text-forest/70">
               {register ? t("Sudah punya akun?", "Already have an account?") : t("Orang tua baru?", "New parent?")}{" "}

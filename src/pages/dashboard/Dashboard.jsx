@@ -11,7 +11,7 @@ import { LearnTab } from "./LearnTab";
 import { OlympiadTab } from "./OlympiadTab";
 import { ParentSummary } from "./ParentSummary";
 
-export function Dashboard({ s, setS, toast, logout, goHome, who }) {
+export function Dashboard({ s, setS, toast, logout, goHome, who, nis }) {
   const { t } = useL();
   const name = who || "Kayla";
   const parent = s.session === "parent";
@@ -53,7 +53,7 @@ export function Dashboard({ s, setS, toast, logout, goHome, who }) {
           <div className="absolute inset-0 dots opacity-30" />
           <div className="relative grid grid-cols-[1fr_auto] gap-3 items-center">
             <div>
-              <p className="font-display font-semibold text-white/90">{parent ? t("Mode Orang Tua") : t(`Hai, ${name}!`, `Hi, ${name}!`)}<span className="text-white/80"> · Level {CUR.n} {CUR.id} ({CUR.cefr})</span></p>
+              <p className="font-display font-semibold text-white/90">{parent ? t("Mode Orang Tua") : t(`Hai, ${name}!`, `Hi, ${name}!`)}<span className="text-white/80"> · Level {CUR.n} {CUR.id} ({CUR.cefr})</span>{nis && <span className="ml-2 inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-sm font-extrabold tracking-wide" title={t("Nomor Induk Siswa", "Student ID")}>{nis}</span>}</p>
               <h1 className="font-display font-bold text-3xl sm:text-4xl leading-tight">{parent ? t(`Halo, ${who ? name : "Bunda Kayla"}`, `Hello, ${who ? name : "Kayla's Mom"}`) : ai >= 0 ? t(`Lanjut ${uName(UNITS[ai])}`, `Continue ${uName(UNITS[ai])}`) : t("Kamu hebat!")}</h1>
               <div className="mt-4 max-w-sm">
                 <div className="flex justify-between text-sm font-extrabold mb-1"><span>{parent ? t(`Progres ${who ? "anak" : "Kayla"}`, `${who ? "Child's" : "Kayla's"} progress`) : t("Progres belajarmu")}</span><span>{pct}%</span></div>

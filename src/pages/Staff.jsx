@@ -22,7 +22,7 @@ export function Staff({ me, logout, goHome, toast }) {
   const [tab, setTab] = useState("users");
 
   const load = async () => {
-    const { data, error } = await supabase.from("profiles").select("id, role, full_name, username, level_n, created_at").order("created_at", { ascending: false });
+    const { data, error } = await supabase.from("profiles").select("id, role, full_name, username, nis, level_n, created_at").order("created_at", { ascending: false });
     if (error) setErr(true); else { setErr(false); setRows(data); }
   };
   useEffect(() => { load(); }, []);
@@ -36,6 +36,12 @@ export function Staff({ me, logout, goHome, toast }) {
     try { const n = await exportStudentsXlsx(lang); toast(t(`Data ${n} siswa diunduh.`, `Downloaded data for ${n} students.`), "g"); }
     catch (e) { toast(t("Gagal mengunduh data.", "Could not download the data."), "d"); }
     setExporting(false);
+  };
+  const resetPw = async (r) => {
+    const pw = window.prompt(t(`Kata sandi baru untuk ${r.full_name || r.nis} (minimal 8 karakter). Sampaikan ke yang bersangkutan lewat jalur yang aman.`, `New password for ${r.full_name || r.nis} (at least 8 characters). Share it with them through a safe channel.`));
+    if (pw === null) return;
+    if (pw.length < 8) { toast(t("Kata sandi minimal 8 karakter.", "Password must be at least 8 characters."), "d"); return; }
+    await rpc("admin_reset_password", { target: r.id, new_password: pw }, t("Kata sandi diatur ulang.", "Password reset."));
   };
   const count = (r) => (rows || []).filter((x) => x.role === r).length;
 
@@ -85,13 +91,14 @@ export function Staff({ me, logout, goHome, toast }) {
                 <li key={r.id} className="py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <div className="min-w-0 flex-1 basis-48">
                     <p className="font-display font-semibold text-forest truncate">{r.full_name || r.username || t("(tanpa nama)", "(no name)")}</p>
-                    <p className="text-sm font-bold text-ink/60 truncate">{r.username ? `@${r.username}` : ROLES[r.role]?.[L]}</p>
+                    <p className="text-sm font-bold text-ink/60 truncate">{r.nis || (r.username ? `@${r.username}` : ROLES[r.role]?.[L])}</p>
                   </div>
                   {isAdmin && r.id !== me.id ? (
                     <select aria-label={t("Peran", "Role")} value={r.role} onChange={(e) => rpc("admin_set_role", { target: r.id, new_role: e.target.value }, t("Peran diperbarui.", "Role updated."))} className="rounded-xl border-2 border-forest/20 bg-white px-3 py-2 font-bold text-ink">
                       {Object.keys(ROLES).map((k) => <option key={k} value={k}>{ROLES[k][L]}</option>)}
                     </select>
                   ) : <span className="chip rounded-full bg-mint border-2 border-forest/10 px-3 py-1 font-bold text-forest text-sm">{ROLES[r.role]?.[L]}</span>}
+                  {isAdmin && r.id !== me.id && <Btn tone="white" size="sm" onClick={() => resetPw(r)}>{t("Reset sandi", "Reset password")}</Btn>}
                   {r.role === "student" && (isAdmin
                     ? <select aria-label="Level" value={r.level_n} onChange={(e) => rpc("admin_set_level", { target: r.id, new_level: Number(e.target.value) }, t("Level diperbarui.", "Level updated."))} className="rounded-xl border-2 border-forest/20 bg-white px-3 py-2 font-bold text-ink">
                         {[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>Level {n}</option>)}
