@@ -64,9 +64,9 @@ export function Home({ go, demoParent }) {
               {checks.map((c) => <li key={c} className="flex items-center gap-1.5"><span className="w-5 h-5 rounded-full bg-brand text-white grid place-items-center"><Icon n="check" className="w-3 h-3" sw={3.5} /></span>{c}</li>)}
             </ul>
           </div>
-          <div className="relative min-w-0 order-first md:order-none -mx-4 md:mx-0 mb-6 md:mb-0 scroll-mt-24" id="galeri">
+          <div className="relative min-w-0 -mx-4 md:mx-0 mt-4 md:mt-0 scroll-mt-24" id="galeri">
             <PhotoCollage />
-            <Mascot3D className="pointer-events-none absolute -bottom-8 -left-3 sm:-left-6 w-20 sm:w-28 h-auto float drop-shadow-[0_8px_0_rgba(11,107,58,.15)]" />
+            <Mascot3D className="pointer-events-none absolute -bottom-8 left-2 sm:-left-6 w-20 sm:w-28 h-auto float drop-shadow-[0_8px_0_rgba(11,107,58,.15)]" />
           </div>
         </div>
         <div className="relative max-w-6xl mx-auto px-4 -mb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
