@@ -60,7 +60,7 @@ h1,h2,h3,h4,.font-display{font-family:Fredoka,Nunito,sans-serif;text-wrap:balanc
 .bar.o>i{background:linear-gradient(#FFA056,#F97316)}
 .conf{position:absolute;top:0;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-out forwards;pointer-events:none}
 .marquee{overflow:hidden;padding-bottom:6px}
-@media (min-width:768px){.marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 7%)}}
+@media (min-width:768px){.marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}}
 .marquee-track{display:flex;width:max-content;animation:marquee var(--d,60s) linear infinite}
 .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}

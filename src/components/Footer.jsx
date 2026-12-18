@@ -64,7 +64,7 @@ export function Footer({ go, onClass }) {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <div className="max-w-6xl mx-auto px-4 pt-5 pb-20 sm:pb-5 sm:pr-40 flex text-sm font-semibold text-white/65">
+        <div className="max-w-6xl mx-auto px-4 pt-5 pb-20 sm:pb-5 flex justify-center text-center text-sm font-semibold text-white/65">
           <p>© {new Date().getFullYear()} Englizilla. {t("Semua hak dilindungi.")}</p>
         </div>
       </div>

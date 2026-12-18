@@ -47,8 +47,8 @@ export function Home({ go, demoParent }) {
   return (
     <div>
       <PublicNav go={go} active="home" />
-      <section className="dots">
-        <div className="pt-8 pb-12 md:pt-14 md:pb-16 px-4 md:pr-0 md:pl-[max(1rem,calc((100%-72rem)/2))] grid md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-10 md:gap-8 items-center">
+      <section className="dots bg-mint rounded-b-[2.5rem] border-b-2 border-forest/10">
+        <div className="max-w-6xl mx-auto pt-8 pb-14 md:pt-14 md:pb-20 px-4 grid md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-10 md:gap-8 items-center">
           <div className="rise">
             <span className="inline-flex items-center gap-2 bg-white border-2 border-forest/15 rounded-full px-3 py-1 text-sm font-bold text-forest"><Icon n="star" className="w-4 h-4 text-orange" />{t("Belajar Bahasa Inggris yang bikin ketagihan")}</span>
             <h1 className="mt-4 font-display font-bold text-forest text-[2.6rem] leading-[1.02] sm:text-6xl">
@@ -69,7 +69,7 @@ export function Home({ go, demoParent }) {
             <Mascot3D className="pointer-events-none absolute -bottom-8 -left-3 sm:-left-6 w-20 sm:w-28 h-auto float drop-shadow-[0_8px_0_rgba(11,107,58,.15)]" />
           </div>
         </div>
-        <div className="max-w-6xl mx-auto px-4 pb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="relative max-w-6xl mx-auto px-4 -mb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {highlights.map((x) => (
             <div key={x.i} className="card p-4 flex items-center gap-3">
               <span className="w-11 h-11 shrink-0 rounded-2xl bg-mint text-forest grid place-items-center"><Icon n={x.i} className="w-6 h-6" /></span>
@@ -79,7 +79,7 @@ export function Home({ go, demoParent }) {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 pt-12 scroll-mt-16" id="kelas">
+      <section className="max-w-6xl mx-auto px-4 pt-24 scroll-mt-16" id="kelas">
         <h2 className="font-display font-bold text-forest text-3xl sm:text-4xl">{t("Pilih kelasmu")}</h2>
         <p className="mt-2 font-semibold text-ink/70 max-w-xl">{t("Kelas Bahasa Inggris tersedia dalam tiga pilihan. Kelas lain bisa didaftarkan lewat admin.")}</p>
         <div className="mt-6 grid gap-3">
