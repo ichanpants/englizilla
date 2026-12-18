@@ -1,6 +1,6 @@
 import { useL } from "../i18n";
 import { ASSETS } from "../assets";
-import { waLink, INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL } from "../config";
+import { waLink, INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL, LKP_LABEL, SK_DIKNAS } from "../config";
 import { CEFR_LEVELS } from "../data/levels";
 import { ENG_CLASSES, OTHER_CLASSES } from "../data/classes";
 import { Icon } from "./ui/Icon";
@@ -64,8 +64,9 @@ export function Footer({ go, onClass }) {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <div className="max-w-6xl mx-auto px-4 pt-5 pb-20 sm:pb-5 flex justify-center text-center text-sm font-semibold text-white/65">
-          <p>© {new Date().getFullYear()} Englizilla. {t("Semua hak dilindungi.")}</p>
+        <div className="max-w-6xl mx-auto px-4 pt-5 pb-20 sm:pb-5 grid gap-2 justify-items-center text-center text-sm font-semibold text-white/65">
+          <p>{LKP_LABEL[L]}<br className="sm:hidden" /><span className="hidden sm:inline"> · </span>{SK_DIKNAS}</p>
+          <p>© {new Date().getFullYear()} Englizilla. {t("Semua hak dilindungi.")} · <button className={linkCls} onClick={() => go("privacy")}>{t("Kebijakan Privasi", "Privacy Policy")}</button></p>
         </div>
       </div>
     </footer>

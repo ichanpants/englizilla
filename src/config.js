@@ -10,3 +10,8 @@ export const waLink = (msg) => `https://wa.me/${WA_NUMBER}?text=${encodeURICompo
 export const INSTAGRAM_URL = "https://www.instagram.com/englizilla_id/";
 export const FACEBOOK_URL = INSTAGRAM_URL;
 export const TIKTOK_URL = INSTAGRAM_URL;
+
+// Perizinan lembaga (tampil di footer).
+export const LKP_LABEL = ["LKP Pendidikan Bahasa Inggris Tersertifikasi Resmi", "Officially Certified English Language Course Institution"];
+export const SK_DIKNAS = "SK Diknas 503.421/451/PENDIK/4309.13/2023";
+export const PRIVACY_UPDATED = ["18 Desember 2026", "December 18, 2026"];

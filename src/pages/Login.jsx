@@ -19,6 +19,7 @@ export function Login({ go, onLogin }) {
   const [p, setP] = useState(hasBackend ? "" : "demo1234");
   const [msg, setMsg] = useState(null);                  // { tone: "err" | "ok", text }
   const [busy, setBusy] = useState(false);
+  const [agree, setAgree] = useState(false);
   const [shake, setShake] = useState(0);
   const student = role === "student";
   const register = mode === "register" && !student;
@@ -28,6 +29,7 @@ export function Login({ go, onLogin }) {
     e.preventDefault();
     if (!u.trim() || !p.trim() || (register && !name.trim())) return fail(register ? t("Lengkapi nama, email, dan kata sandi dulu, ya.", "Please fill in your name, email, and password.") : t("Isi username dan kata sandi dulu, ya."));
     if (!hasBackend) return onLogin(role);
+    if (register && !agree) return fail(t("Centang persetujuan Kebijakan Privasi dulu, ya.", "Please accept the Privacy Policy first."));
     if (register && p.length < 8) return fail(t("Kata sandi minimal 8 karakter.", "Password must be at least 8 characters."));
     setBusy(true); setMsg(null);
     if (register) {
@@ -65,10 +67,16 @@ export function Login({ go, onLogin }) {
             <label htmlFor="lg-name" className="block mt-5 font-display font-semibold text-forest">{t("Nama lengkap", "Full name")}</label>
             <input id="lg-name" value={name} onChange={(e) => { setName(e.target.value); setMsg(null); }} autoComplete="name" className={field} />
           </>}
-          <label htmlFor="lg-user" className="block mt-5 font-display font-semibold text-forest">{student ? t("Username siswa") : t("Email atau username", "Email or username")}</label>
+          <label htmlFor="lg-user" className="block mt-5 font-display font-semibold text-forest">{student ? t("Username siswa") : register ? t("Email") : t("Email atau username", "Email or username")}</label>
           <input id="lg-user" type={student || !register ? "text" : "email"} value={u} onChange={(e) => { setU(e.target.value); setMsg(null); }} autoComplete={student ? "username" : "email"} autoCapitalize="none" className={field} />
           <label htmlFor="lg-pass" className="block mt-4 font-display font-semibold text-forest">{t("Kata sandi")}</label>
           <input id="lg-pass" type="password" value={p} onChange={(e) => { setP(e.target.value); setMsg(null); }} autoComplete={register ? "new-password" : "current-password"} className={field} />
+          {register && (
+            <label className="mt-4 flex items-start gap-2.5 text-sm font-bold text-ink/80">
+              <input type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); setMsg(null); }} className="mt-0.5 w-5 h-5 accent-[#00B159] shrink-0" />
+              <span>{t("Saya setuju dengan", "I agree to the")}{" "}<button type="button" onClick={() => go("privacy")} className="font-display font-semibold text-forest underline underline-offset-4 decoration-orange decoration-2">{t("Kebijakan Privasi", "Privacy Policy")}</button>{t(" dan mendaftarkan data anak saya untuk keperluan belajar.", " and register my child's data for learning purposes.")}</span>
+            </label>
+          )}
           {msg && <p className={`mt-3 text-sm font-extrabold ${msg.tone === "ok" ? "text-forest" : "text-[#B8470A]"}`} role={msg.tone === "ok" ? "status" : "alert"}>{msg.text}</p>}
           <Btn tone="orange" size="lg" type="submit" disabled={busy} className="w-full mt-6">{busy ? t("Tunggu sebentar…", "One moment…") : register ? t("Daftar", "Sign up") : t("Masuk")}</Btn>
           {!hasBackend && <p className="mt-4 text-center text-sm font-bold text-forest/60">{t("Mode demo: data sudah terisi, tinggal tekan Masuk.")}</p>}
