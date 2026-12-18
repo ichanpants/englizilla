@@ -13,16 +13,17 @@ export function ParentSummary({ s, goTab }) {
   const unitsDone = s.lessons.filter((n) => n >= LESSONS_PER_UNIT).length;
   const ai = UNITS.findIndex((_, i) => statusOf(s.lessons, i) === "active");
   const au = UNITS[ai] || UNITS[UNITS.length - 1];
-  const days = lang === "en" ? ["M", "T", "W", "T", "F", "S", "S"] : ["S", "S", "R", "K", "J", "S", "M"], week = [1, 1, 1, s.todayDone ? 1 : 0, 0, 0, 0];
-  const streak = 3 + (s.todayDone ? 1 : 0);
+  const days = lang === "en" ? ["M", "T", "W", "T", "F", "S", "S"] : ["S", "S", "R", "K", "J", "S", "M"], week = s.week || [1, 1, 1, s.todayDone ? 1 : 0, 0, 0, 0];
+  const todayIdx = s.todayIdx ?? 3, kid = s.childName ? s.childName.split(" ")[0] : "Kayla";
+  const streak = s.streak ?? 3 + (s.todayDone ? 1 : 0);
   const recent = s.scores.slice(-3).reverse();
-  const avg = Math.round(s.scores.reduce((a, b) => a + b.s, 0) / s.scores.length);
+  const avg = s.scores.length ? Math.round(s.scores.reduce((a, b) => a + b.s, 0) / s.scores.length) : 0;
   return (
     <div className="grid gap-5 md:grid-cols-2">
       <section className="card p-5 flex items-center gap-5 md:col-span-2">
         <Ring pct={pct} size={116} label={`${pct}%`} sub={t("selesai")} />
         <div className="flex-1">
-          <h3 className="font-display font-bold text-2xl text-forest">{t("Progres belajar Kayla")}</h3>
+          <h3 className="font-display font-bold text-2xl text-forest">{t(`Progres belajar ${kid}`, `${kid}'s learning progress`)}</h3>
           <p className="font-semibold text-ink/75 mt-1">{t(`${unitsDone} dari ${UNITS.length} unit selesai, ${done} dari ${TOTAL_LESSONS} pelajaran.`, `${unitsDone} of ${UNITS.length} units complete, ${done} of ${TOTAL_LESSONS} lessons.`)}</p>
           <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#FFE8DC] text-[#8A3A07] font-bold text-sm px-3 py-1">{t("Sedang di")} {CUR.id} · {uName(au)}</p>
         </div>
@@ -30,6 +31,7 @@ export function ParentSummary({ s, goTab }) {
 
       <section className="card p-5">
         <div className="flex items-baseline justify-between"><h3 className="font-display font-bold text-xl text-forest">{t("Skor terbaru")}</h3><span className="text-sm font-bold text-forest/60">{t("Rata-rata")} {avg}</span></div>
+        {!recent.length && <p className="mt-3 font-semibold text-ink/60">{t("Belum ada pelajaran yang diselesaikan.", "No lessons completed yet.")}</p>}
         <ul className="mt-3 grid gap-3">
           {recent.map((r, i) => (
             <li key={`${r.u}-${r.l}-${i}-${r.s}`} className="pop">
@@ -46,7 +48,7 @@ export function ParentSummary({ s, goTab }) {
         <div className="mt-4 flex justify-between gap-1">
           {days.map((d, i) => (
             <div key={i} className="flex flex-col items-center gap-1">
-              <span className={`w-9 h-9 rounded-full grid place-items-center ${week[i] ? "bg-brand text-white pop" : i === 3 ? "border-2 border-dashed border-orange bg-white" : "bg-[#E9EFEB]"}`}>{week[i] ? <Icon n="check" className="w-4 h-4" sw={3.5} /> : null}</span>
+              <span className={`w-9 h-9 rounded-full grid place-items-center ${week[i] ? "bg-brand text-white pop" : i === todayIdx ? "border-2 border-dashed border-orange bg-white" : "bg-[#E9EFEB]"}`}>{week[i] ? <Icon n="check" className="w-4 h-4" sw={3.5} /> : null}</span>
               <span className="text-xs font-extrabold text-forest/60">{d}</span>
             </div>
           ))}
@@ -61,7 +63,7 @@ export function ParentSummary({ s, goTab }) {
 
       <section className="card p-5 !bg-mint">
         <h3 className="font-display font-bold text-xl text-forest">{t("Saran untuk di rumah")}</h3>
-        <p className="mt-1 font-semibold text-ink/85">{t(`Ajak Kayla mengulang materi ${au.title} sebelum tidur. Sepuluh menit sudah cukup.`, `Ask Kayla to review the ${au.title} material before bed. Ten minutes is enough.`)}</p>
+        <p className="mt-1 font-semibold text-ink/85">{t(`Ajak ${kid} mengulang materi ${au.title} sebelum tidur. Sepuluh menit sudah cukup.`, `Ask ${kid} to review the ${au.title} material before bed. Ten minutes is enough.`)}</p>
         <Btn tone="green" size="sm" className="mt-3" onClick={() => goTab("learn")}>{t("Lihat peta unit")}<Icon n="arrow" className="w-4 h-4" /></Btn>
       </section>
     </div>

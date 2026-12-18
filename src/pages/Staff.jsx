@@ -43,6 +43,12 @@ export function Staff({ me, logout, goHome, toast }) {
     if (pw.length < 8) { toast(t("Kata sandi minimal 8 karakter.", "Password must be at least 8 characters."), "d"); return; }
     await rpc("admin_reset_password", { target: r.id, new_password: pw }, t("Kata sandi diatur ulang.", "Password reset."));
   };
+  const linkParent = async (r) => {
+    const em = window.prompt(t(`Email akun orang tua yang ditautkan ke ${r.full_name} (${r.nis}):`, `Email of the parent account to link to ${r.full_name} (${r.nis}):`));
+    if (!em) return;
+    const { error } = await supabase.rpc("admin_link_parent", { p_email: em, p_nis: r.nis });
+    toast(error ? t("Gagal menautkan. Pastikan email orang tua sudah terdaftar sebagai akun orang tua.", "Could not link. Make sure the parent email is registered as a parent account.") : t("Orang tua tertaut ke siswa.", "Parent linked to the student."), error ? "d" : "g");
+  };
   const count = (r) => (rows || []).filter((x) => x.role === r).length;
 
   return (
@@ -98,6 +104,7 @@ export function Staff({ me, logout, goHome, toast }) {
                       {Object.keys(ROLES).map((k) => <option key={k} value={k}>{ROLES[k][L]}</option>)}
                     </select>
                   ) : <span className="chip rounded-full bg-mint border-2 border-forest/10 px-3 py-1 font-bold text-forest text-sm">{ROLES[r.role]?.[L]}</span>}
+                  {isAdmin && r.role === "student" && r.nis && <Btn tone="white" size="sm" onClick={() => linkParent(r)}>{t("Tautkan ortu", "Link parent")}</Btn>}
                   {isAdmin && r.id !== me.id && <Btn tone="white" size="sm" onClick={() => resetPw(r)}>{t("Reset sandi", "Reset password")}</Btn>}
                   {r.role === "student" && (isAdmin
                     ? <select aria-label="Level" value={r.level_n} onChange={(e) => rpc("admin_set_level", { target: r.id, new_level: Number(e.target.value) }, t("Level diperbarui.", "Level updated."))} className="rounded-xl border-2 border-forest/20 bg-white px-3 py-2 font-bold text-ink">

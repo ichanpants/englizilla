@@ -75,7 +75,7 @@ export function App({ boot }) {
       {view === "login" && <Login go={go} onLogin={login} />}
       {view === "loading" && <div className="min-h-screen bg-cream grid place-items-center font-display font-bold text-forest">{t("Memuat…", "Loading…")}</div>}
       {view === "app" && staff && <Staff me={me} logout={logout} goHome={() => go("home")} toast={toast} />}
-      {view === "app" && !staff && <Dashboard s={{ ...s, session: dashSession }} setS={setS} toast={toast} logout={logout} goHome={() => go("home")} who={firstName} nis={me?.nis} />}
+      {view === "app" && !staff && <Dashboard s={{ ...s, session: dashSession }} setS={setS} toast={toast} logout={logout} goHome={() => go("home")} who={firstName} nis={me?.nis} me={me} />}
       <Toasts items={toasts} />
     </LangCtx.Provider>
   );
