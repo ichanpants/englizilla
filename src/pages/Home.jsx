@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ASSETS } from "../assets";
 import { waLink } from "../config";
 import { useL } from "../i18n";
 import { CEFR_LEVELS, STAGES } from "../data/levels";
@@ -13,6 +12,7 @@ import { WaFloat } from "../components/WaFloat";
 import { ClassModal } from "../components/ClassModal";
 import { PublicNav } from "../components/PublicNav";
 import { Gallery } from "../components/Gallery";
+import { Footer } from "../components/Footer";
 
 export function Home({ go, demoParent }) {
   const { t, lang } = useL();
@@ -172,13 +172,7 @@ export function Home({ go, demoParent }) {
       )}
       {cls && <ClassModal c={cls} onClose={() => setCls(null)} go={go} />}
       <WaFloat />
-      <footer className="bg-brand text-white">
-        <div className="max-w-5xl mx-auto px-4 py-10 flex flex-col items-center text-center gap-3">
-          <img src={ASSETS.LOCKUP_WHITE} alt="Englizilla. Bring Out The Best in You!" className="w-44 h-auto" draggable="false" />
-          <a href={waLink(t("Halo admin Englizilla, saya ingin bertanya."))} target="_blank" rel="noopener noreferrer" className="btn btn-white btn-sm"><Icon n="chat" className="w-4 h-4" />{t("Hubungi admin lewat WhatsApp")}</a>
-          <p className="text-sm font-bold text-white/85">{t("Prototipe dengan data contoh.")}</p>
-        </div>
-      </footer>
+      <Footer go={go} onClass={setCls} />
     </div>
   );
 }

@@ -174,4 +174,10 @@ export const EN = {
   "Galeri": "Gallery",
   "Suasana kelas kami": "Inside our classes",
   "Ruang belajar yang hangat, tutor yang dekat dengan murid, dan banyak tawa.": "A warm place to learn, tutors who stay close to their students, and plenty of laughter.",
+  "Belajar bahasa Inggris dengan tutor yang dekat dan latihan yang menyenangkan.": "Learn English with tutors who stay close and practice that is actually fun.",
+  "Jelajahi": "Explore",
+  "Program Kelas": "Class Programs",
+  "Ikuti Kami": "Follow Us",
+  "Level": "Levels",
+  "Semua hak dilindungi.": "All rights reserved.",
 };
