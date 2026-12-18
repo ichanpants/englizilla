@@ -6,3 +6,4 @@ _orig
 .claude
 
 supabase/seed.local.sql
+supabase/seed.admin.local.sql

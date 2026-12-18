@@ -6,8 +6,12 @@ export const usernameToEmail = (u) => `${u.trim().toLowerCase()}@${STUDENT_DOMAI
 
 export const STAFF_ROLES = ["admin", "teacher"];
 
+// Tab orang tua/guru menerima email lengkap, atau username saja (dilengkapi @englizilla.id untuk akun internal).
+export const STAFF_DOMAIN = "englizilla.id";
+const toStaffEmail = (v) => { const x = v.trim().toLowerCase(); return x.includes("@") ? x : `${x}@${STAFF_DOMAIN}`; };
+
 export async function signIn(identifier, password, isStudent) {
-  const email = isStudent ? usernameToEmail(identifier) : identifier.trim().toLowerCase();
+  const email = isStudent ? usernameToEmail(identifier) : toStaffEmail(identifier);
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   return error;
 }

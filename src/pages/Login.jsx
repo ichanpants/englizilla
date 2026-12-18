@@ -65,8 +65,8 @@ export function Login({ go, onLogin }) {
             <label htmlFor="lg-name" className="block mt-5 font-display font-semibold text-forest">{t("Nama lengkap", "Full name")}</label>
             <input id="lg-name" value={name} onChange={(e) => { setName(e.target.value); setMsg(null); }} autoComplete="name" className={field} />
           </>}
-          <label htmlFor="lg-user" className="block mt-5 font-display font-semibold text-forest">{student ? t("Username siswa") : t("Email")}</label>
-          <input id="lg-user" type={student ? "text" : "email"} value={u} onChange={(e) => { setU(e.target.value); setMsg(null); }} autoComplete={student ? "username" : "email"} autoCapitalize="none" className={field} />
+          <label htmlFor="lg-user" className="block mt-5 font-display font-semibold text-forest">{student ? t("Username siswa") : t("Email atau username", "Email or username")}</label>
+          <input id="lg-user" type={student || !register ? "text" : "email"} value={u} onChange={(e) => { setU(e.target.value); setMsg(null); }} autoComplete={student ? "username" : "email"} autoCapitalize="none" className={field} />
           <label htmlFor="lg-pass" className="block mt-4 font-display font-semibold text-forest">{t("Kata sandi")}</label>
           <input id="lg-pass" type="password" value={p} onChange={(e) => { setP(e.target.value); setMsg(null); }} autoComplete={register ? "new-password" : "current-password"} className={field} />
           {msg && <p className={`mt-3 text-sm font-extrabold ${msg.tone === "ok" ? "text-forest" : "text-[#B8470A]"}`} role={msg.tone === "ok" ? "status" : "alert"}>{msg.text}</p>}
