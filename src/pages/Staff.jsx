@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useL } from "../i18n";
 import { supabase } from "../lib/supabase";
 import { exportStudentsXlsx } from "../lib/exportData";
+import { QuestionBank } from "./QuestionBank";
 import { Icon } from "../components/ui/Icon";
 import { Brand } from "../components/ui/Brand";
 import { LangSwitch } from "../components/ui/LangSwitch";
@@ -18,6 +19,7 @@ export function Staff({ me, logout, goHome, toast }) {
   const [rows, setRows] = useState(null);
   const [err, setErr] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [tab, setTab] = useState("users");
 
   const load = async () => {
     const { data, error } = await supabase.from("profiles").select("id, role, full_name, username, level_n, created_at").order("created_at", { ascending: false });
@@ -52,7 +54,7 @@ export function Staff({ me, logout, goHome, toast }) {
         <section className="rounded-[2rem] bg-brand text-white p-5 sm:p-7 shadow-[0_6px_0_0_#0B6B3A] mb-6">
           <p className="font-display font-semibold text-white/90">{isAdmin ? "Admin" : t("Guru", "Teacher")}</p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl leading-tight">{t(`Halo, ${me.full_name || "tim Englizilla"}`, `Hello, ${me.full_name || "Englizilla team"}`)}</h1>
-          <p className="mt-2 font-semibold text-white/90">{t("Panel pengelolaan. Bank soal dan materi menyusul di tahap berikutnya.", "Management panel. The question bank and materials come next.")}</p>
+          <p className="mt-2 font-semibold text-white/90">{t("Panel pengelolaan pengguna dan bank soal. Materi belajar menyusul.", "Management panel for users and the question bank. Learning materials come next.")}</p>
         </section>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -61,7 +63,15 @@ export function Staff({ me, logout, goHome, toast }) {
           ))}
         </div>
 
-        <div className="card p-4 sm:p-5">
+        <div className="flex gap-2 mb-4" role="tablist">
+          {[["users", t("Pengguna", "Users")], ["bank", t("Bank Soal", "Question Bank")]].map(([id, label]) => (
+            <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className="tab">{label}</button>
+          ))}
+        </div>
+
+        {tab === "bank" && <QuestionBank toast={toast} />}
+
+        {tab === "users" && <div className="card p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <h2 className="font-display font-bold text-forest text-xl">{t("Pengguna", "Users")}</h2>
             <Btn tone="orange" size="sm" onClick={doExport} disabled={exporting || !rows}><Icon n="chart" className="w-4 h-4" />{exporting ? t("Menyiapkan…", "Preparing…") : t("Unduh data siswa (Excel)", "Download student data (Excel)")}</Btn>
@@ -91,7 +101,7 @@ export function Staff({ me, logout, goHome, toast }) {
               ))}
             </ul>
           )}
-        </div>
+        </div>}
       </main>
     </div>
   );

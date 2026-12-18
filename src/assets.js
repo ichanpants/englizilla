@@ -4,4 +4,5 @@ export const ASSETS = {
   MASCOT_3D: base + "assets/mascot-3d.webp",
   WORDMARK: base + "assets/wordmark.webp",
   LOCKUP_WHITE: base + "assets/lockup-white.webp",
+  ADMIN: base + "assets/admin.webp",
 };

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useL } from "../i18n";
-import { QUESTIONS } from "../data/questions";
+import { QUESTIONS, pickPlacement } from "../data/questions";
+import { loadPlacementPool } from "../lib/questionsApi";
 import { STAGES, levelFor } from "../data/levels";
 import { Icon } from "../components/ui/Icon";
 import { Mascot3D } from "../components/ui/Brand";
@@ -13,10 +14,15 @@ import { PublicNav } from "../components/PublicNav";
 export function PlacementTest({ go }) {
   const { t, lang } = useL();
   const [i, setI] = useState(0), [picked, setPicked] = useState(null), [score, setScore] = useState(0), [done, setDone] = useState(false);
-  const N = QUESTIONS.length, q = QUESTIONS[i], L = lang === "en" ? 1 : 0;
+  const [pool, setPool] = useState(null), [qs, setQs] = useState(null);
+  // Ambil bank soal dari database; bila gagal atau kosong, pakai bank cadangan di aplikasi.
+  useEffect(() => { let alive = true; loadPlacementPool().then((p) => { if (alive) { const bank = p && p.length >= 10 ? p : QUESTIONS; setPool(bank); setQs(pickPlacement(bank)); } }); return () => { alive = false; }; }, []);
+  const L = lang === "en" ? 1 : 0;
+  if (!qs) return <div className="min-h-screen bg-cream"><PublicNav go={go} active="test" /><p className="text-center font-display font-bold text-forest mt-24">{t("Menyiapkan soal…", "Preparing your questions…")}</p></div>;
+  const N = qs.length, q = qs[i];
   const choose = (k) => { if (picked !== null) return; setPicked(k); if (k === q.a) setScore((s) => s + 1); };
   const next = () => { if (i + 1 >= N) setDone(true); else { setI(i + 1); setPicked(null); } };
-  const retry = () => { setI(0); setPicked(null); setScore(0); setDone(false); };
+  const retry = () => { setQs(pickPlacement(pool)); setI(0); setPicked(null); setScore(0); setDone(false); };
   const lv = levelFor(score);
   return (
     <div className="min-h-screen bg-cream">
