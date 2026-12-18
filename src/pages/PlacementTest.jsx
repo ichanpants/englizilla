@@ -6,6 +6,7 @@ import { STAGES, levelFor } from "../data/levels";
 import { Icon } from "../components/ui/Icon";
 import { Mascot3D } from "../components/ui/Brand";
 import { Btn } from "../components/ui/Btn";
+import { waLink } from "../config";
 import { Bar } from "../components/ui/Bar";
 import { Confetti } from "../components/ui/Confetti";
 import { Ring } from "../components/ui/Ring";
@@ -73,8 +74,17 @@ export function PlacementTest({ go }) {
             <h2 className="font-display font-bold text-5xl" style={{ color: lv.tone }}>{lv.id}</h2>
             <p className="mt-3 font-semibold text-ink/80 max-w-sm mx-auto">{lv.focus[L]}</p>
             <div className="mt-4 inline-flex flex-wrap justify-center items-center gap-2 bg-mint rounded-2xl px-4 py-2 font-bold text-forest"><Icon n="book" className="w-5 h-5 shrink-0" />{t("Saran mulai")}: Level {lv.n} · {lv.id} ({lv.cefr}) · {t(STAGES[lv.stage][0], STAGES[lv.stage][1])}</div>
-            <div className="mt-6 grid gap-3">
-              <Btn tone="orange" size="lg" onClick={() => go("login")}>{t("Masuk dan Mulai Belajar")}</Btn>
+            <div className="mt-6 grid gap-3 text-left">
+              <div className="rounded-2xl border-2 border-orange/30 bg-[#FFF3EA] p-4">
+                <p className="font-display font-bold text-forest">{t("Belum daftar les?", "Haven't enrolled yet?")}</p>
+                <p className="font-semibold text-ink/75 text-sm mt-0.5">{t("Lanjut ke WhatsApp admin untuk daftar dan pilih kelas yang cocok.", "Continue to the admin on WhatsApp to enrol and choose a class.")}</p>
+                <a href={waLink(t(`Halo admin Englizilla, saya sudah mengerjakan Placement Test (hasil: Level ${lv.n} ${lv.id}, ${score}/${N}) dan ingin daftar les.`, `Hello Englizilla admin, I took the Placement Test (result: Level ${lv.n} ${lv.id}, ${score}/${N}) and would like to enrol.`))} target="_blank" rel="noopener noreferrer" className="btn btn-orange w-full mt-3"><Icon n="chat" className="w-5 h-5" />{t("Daftar les lewat WhatsApp", "Enrol via WhatsApp")}</a>
+              </div>
+              <div className="rounded-2xl border-2 border-forest/15 bg-white p-4">
+                <p className="font-display font-bold text-forest">{t("Sudah jadi siswa Englizilla?", "Already an Englizilla student?")}</p>
+                <Btn tone="green" className="w-full mt-3" onClick={() => go("login")}>{t("Masuk dan Mulai Belajar", "Sign in and start learning")}</Btn>
+                <p className="mt-2 text-sm font-bold text-ink/65 text-center">{t("Siswa lama yang belum punya Nomor Induk?", "Current student without a Student ID?")}{" "}<button type="button" onClick={() => go("register")} className="font-display font-semibold text-forest underline underline-offset-4 decoration-orange decoration-2">{t("Registrasi ulang", "Re-register")}</button></p>
+              </div>
               <Btn tone="white" onClick={retry}>{t("Ulangi Tes")}</Btn>
             </div>
           </div>

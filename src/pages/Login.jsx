@@ -82,7 +82,7 @@ export function Login({ go, onLogin }) {
           {!hasBackend && <p className="mt-4 text-center text-sm font-bold text-forest/60">{t("Mode demo: data sudah terisi, tinggal tekan Masuk.")}</p>}
           {hasBackend && student && (
             <div className="mt-4 text-center text-sm font-bold text-forest/70 grid gap-1">
-              <p>{t("Belum punya Nomor Induk?", "No Student ID yet?")}{" "}<button type="button" onClick={() => go("register")} className="font-display font-semibold text-forest underline underline-offset-4 decoration-orange decoration-2">{t("Registrasi di sini", "Register here")}</button></p>
+              <p>{t("Siswa lama belum punya Nomor Induk?", "Current student without a Student ID?")}{" "}<button type="button" onClick={() => go("register")} className="font-display font-semibold text-forest underline underline-offset-4 decoration-orange decoration-2">{t("Registrasi ulang", "Re-register")}</button></p>
               <p>{t("Lupa nomor atau kata sandi? Tanya admin lewat WhatsApp.", "Forgot your ID or password? Ask the admin on WhatsApp.")}</p>
             </div>
           )}

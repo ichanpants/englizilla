@@ -57,7 +57,7 @@ export function RegisterStudent({ go, onLogin }) {
           </div>
         ) : (
           <>
-            <div className="text-center"><Mascot3D className="w-28 h-28 mx-auto" /><h1 className="font-display font-bold text-forest text-4xl mt-1">{t("Registrasi Siswa/i", "Student Registration")}</h1><p className="font-semibold text-ink/70 mt-1">{t("Untuk siswa/i Englizilla yang lama maupun baru. Kamu akan mendapat Nomor Induk Siswa, contoh EZ0001.", "For current and new Englizilla students. You will get a Student ID, for example EZ0001.")}</p></div>
+            <div className="text-center"><Mascot3D className="w-28 h-28 mx-auto" /><h1 className="font-display font-bold text-forest text-4xl mt-1">{t("Registrasi Ulang Siswa/i", "Student Re-registration")}</h1><p className="font-semibold text-ink/70 mt-1">{t("Khusus siswa/i yang sudah terdaftar les di Englizilla. Kamu akan mendapat Nomor Induk Siswa, contoh EZ0001. Belum daftar les? Daftar lewat WhatsApp admin.", "For students already enrolled at Englizilla. You will get a Student ID, for example EZ0001. Not enrolled yet? Sign up via the admin on WhatsApp.")}</p></div>
             <form onSubmit={submit} className="card p-5 sm:p-6 mt-6" key={shake} style={shake ? { animation: "shake .35s" } : undefined} noValidate>
               <label htmlFor="rg-name" className="block font-display font-semibold text-forest">{t("Nama lengkap", "Full name")}</label>
               <input id="rg-name" value={name} onChange={(e) => { setName(e.target.value); setErr(""); }} autoComplete="name" className={field} />
