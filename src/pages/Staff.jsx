@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useL } from "../i18n";
 import { supabase } from "../lib/supabase";
+import { exportStudentsXlsx } from "../lib/exportData";
 import { Icon } from "../components/ui/Icon";
 import { Brand } from "../components/ui/Brand";
 import { LangSwitch } from "../components/ui/LangSwitch";
@@ -16,6 +17,7 @@ export function Staff({ me, logout, goHome, toast }) {
   const isAdmin = me.role === "admin";
   const [rows, setRows] = useState(null);
   const [err, setErr] = useState(false);
+  const [exporting, setExporting] = useState(false);
 
   const load = async () => {
     const { data, error } = await supabase.from("profiles").select("id, role, full_name, username, level_n, created_at").order("created_at", { ascending: false });
@@ -26,6 +28,12 @@ export function Staff({ me, logout, goHome, toast }) {
   const rpc = async (fn, args, okMsg) => {
     const { error } = await supabase.rpc(fn, args);
     if (error) toast(t("Gagal menyimpan.", "Could not save."), "d"); else { toast(okMsg, "g"); load(); }
+  };
+  const doExport = async () => {
+    setExporting(true);
+    try { const n = await exportStudentsXlsx(lang); toast(t(`Data ${n} siswa diunduh.`, `Downloaded data for ${n} students.`), "g"); }
+    catch (e) { toast(t("Gagal mengunduh data.", "Could not download the data."), "d"); }
+    setExporting(false);
   };
   const count = (r) => (rows || []).filter((x) => x.role === r).length;
 
@@ -54,7 +62,11 @@ export function Staff({ me, logout, goHome, toast }) {
         </div>
 
         <div className="card p-4 sm:p-5">
-          <h2 className="font-display font-bold text-forest text-xl mb-3">{t("Pengguna", "Users")}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <h2 className="font-display font-bold text-forest text-xl">{t("Pengguna", "Users")}</h2>
+            <Btn tone="orange" size="sm" onClick={doExport} disabled={exporting || !rows}><Icon n="chart" className="w-4 h-4" />{exporting ? t("Menyiapkan…", "Preparing…") : t("Unduh data siswa (Excel)", "Download student data (Excel)")}</Btn>
+          </div>
+          <p className="mb-3 text-sm font-bold text-ink/60">{t("File berisi data pribadi murid. Simpan dengan aman dan bagikan hanya untuk keperluan lembaga atau pelaporan.", "The file contains students' personal data. Store it safely and share it only for institutional or reporting purposes.")}</p>
           {err && <p className="font-extrabold text-[#B8470A]" role="alert">{t("Data pengguna tidak bisa dimuat.", "Could not load users.")}</p>}
           {!rows && !err && <p className="font-bold text-ink/60">{t("Memuat…", "Loading…")}</p>}
           {rows && (
