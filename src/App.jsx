@@ -9,6 +9,8 @@ import { Login } from "./pages/Login";
 import { Staff } from "./pages/Staff";
 import { Privacy } from "./pages/Privacy";
 import { Pending } from "./pages/Pending";
+import { ProductPage } from "./pages/ProductPage";
+import { getProduct } from "./data/products";
 import { RegisterStudent } from "./pages/RegisterStudent";
 import { Dashboard } from "./pages/dashboard/Dashboard";
 import { Toasts } from "./components/ui/Toasts";
@@ -29,6 +31,8 @@ export function App({ boot }) {
   };
   useEffect(() => { saveState(s); }, [s]);
   useEffect(() => { window.scrollTo({ top: 0 }); }, [s.view]);
+  // Keluar dari halaman produk: kembalikan alamat ke beranda.
+  useEffect(() => { if (s.view !== "product" && /\/printable\//.test(window.location.pathname)) window.history.replaceState(null, "", import.meta.env.BASE_URL); }, [s.view]);
 
   // Pulihkan dan pantau sesi Supabase.
   useEffect(() => {
@@ -59,6 +63,7 @@ export function App({ boot }) {
 
   const staff = me && STAFF_ROLES.includes(me.role);
   let view = s.view;
+  if (view === "product" && !getProduct(s.product)) view = "home";
   if (me && view === "login") view = "app"; // sudah masuk: langsung ke dashboard
   if (view === "app" && !me && !s.session) view = "login";
   if (view === "app" && hasBackend && me === undefined) view = "loading";
@@ -71,6 +76,7 @@ export function App({ boot }) {
     <LangCtx.Provider value={{ lang, t, setLang }}>
       {view === "home" && <Home go={go} demoParent={demoParent} />}
       {view === "test" && <PlacementTest go={go} />}
+      {view === "product" && <ProductPage slug={s.product} go={go} />}
       {view === "privacy" && <Privacy go={go} />}
       {view === "register" && <RegisterStudent go={go} />}
       {view === "login" && <Login go={go} onLogin={login} />}
