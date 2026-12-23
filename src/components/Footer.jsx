@@ -67,6 +67,7 @@ export function Footer({ go, onClass }) {
         <div className="max-w-6xl mx-auto px-4 pt-5 pb-20 sm:pb-5 grid gap-2 justify-items-center text-center text-sm font-semibold text-white/65">
           <p>{LKP_LABEL[L]}<br className="sm:hidden" /><span className="hidden sm:inline"> · </span>{SK_DIKNAS}</p>
           <p>© {new Date().getFullYear()} Englizilla. {t("Semua hak dilindungi.")} · <button className={linkCls} onClick={() => go("privacy")}>{t("Kebijakan Privasi", "Privacy Policy")}</button></p>
+          <a href="https://ichanz.web.id" target="_blank" rel="noopener" title={t("Mau dibuatkan website seperti ini?", "Want a website like this?")} className="text-xs font-semibold text-white/45 hover:text-white/90 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded">&lt;/&gt; {t("Web oleh", "Website by")} ichanz.web.id</a>
         </div>
       </div>
     </footer>
