@@ -10,6 +10,7 @@ import { Mascot3D, Brand } from "../../components/ui/Brand";
 import { LangSwitch } from "../../components/ui/LangSwitch";
 import { Btn } from "../../components/ui/Btn";
 import { LearnTab } from "./LearnTab";
+import { MaterialsTab } from "./MaterialsTab";
 import { OlympiadTab } from "./OlympiadTab";
 import { ParentSummary } from "./ParentSummary";
 
@@ -38,7 +39,7 @@ export function Dashboard({ s: demoS, setS, toast, logout, goHome, who, nis, me 
   const blank = { lessons: UNITS.map(() => 0), scores: [], todayDone: false, streak: 0, week: [0, 0, 0, 0, 0, 0, 0], todayIdx: (new Date().getDay() + 6) % 7 };
   const s = real ? { ...demoS, ...(db || blank), childName: target?.full_name, hasChild: !parent || !!target, loading: !db && !!target } : demoS;
   const name = parent && real ? (me.full_name || "").split(" ")[0] : who || "Kayla";
-  const tabs = parent ? [{ id: "summary", t: t("Ringkasan"), i: "chart" }, { id: "learn", t: t("Peta Belajar"), i: "book" }] : [{ id: "learn", t: t("Belajar"), i: "book" }, { id: "oly", t: t("Lomba"), i: "trophy" }];
+  const tabs = parent ? [{ id: "summary", t: t("Ringkasan"), i: "chart" }, { id: "learn", t: t("Peta Belajar"), i: "book" }] : [{ id: "learn", t: t("Belajar"), i: "book" }, ...(hasBackend && me ? [{ id: "mat", t: t("Materi", "Materials"), i: "doc" }] : []), { id: "oly", t: t("Lomba"), i: "trophy" }];
   const [tab, setTab] = useState(tabs[0].id);
   const pts = pointsOf(s.lessons), done = totalDone(s.lessons), pct = Math.round((done / TOTAL_LESSONS) * 100);
   const ai = UNITS.findIndex((_, i) => statusOf(s.lessons, i) === "active");
@@ -109,6 +110,7 @@ export function Dashboard({ s: demoS, setS, toast, logout, goHome, who, nis, me 
           {loadErr && <p className="mb-4 font-bold text-[#B8470A]" role="alert">{t("Progres belum bisa dimuat. Coba muat ulang halaman.", "Could not load progress. Try reloading the page.")}</p>}
           {(!real || !parent || s.hasChild) && <>
           {tab === "learn" && <LearnTab s={s} readOnly={parent} onLesson={onLesson} toast={toast} />}
+          {tab === "mat" && !parent && me && <MaterialsTab level={me.level_n || 1} />}
           {tab === "oly" && !parent && <OlympiadTab s={s} onRegister={register} />}
           {tab === "summary" && parent && <ParentSummary s={s} goTab={setTab} />}
           </>}

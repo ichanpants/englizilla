@@ -1,11 +1,8 @@
-// Setelah build: salin index.html ke dist/printable/<slug>/index.html untuk tiap produk,
-// supaya alamat produk dilayani dengan status 200 (bukan lewat 404.html) di GitHub Pages.
+// Setelah build: buat berkas nyata untuk /printable/ supaya halaman produk dilayani dengan status 200
+// (bukan lewat 404.html) di GitHub Pages. Produk baru memakai /printable/?p=<slug>, jadi tidak perlu build ulang.
 import { copyFileSync, mkdirSync } from "node:fs";
-import { PRODUCTS } from "../src/data/products.js";
 
-for (const p of PRODUCTS) {
-  const dir = `dist/printable/${p.slug}`;
+for (const dir of ["dist/printable", "dist/printable/english-for-kids"]) {
   mkdirSync(dir, { recursive: true });
   copyFileSync("dist/index.html", `${dir}/index.html`);
-  console.log(`rute produk: /printable/${p.slug}/`);
 }

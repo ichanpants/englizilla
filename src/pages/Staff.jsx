@@ -3,6 +3,8 @@ import { useL } from "../i18n";
 import { supabase } from "../lib/supabase";
 import { exportStudentsXlsx } from "../lib/exportData";
 import { QuestionBank } from "./QuestionBank";
+import { MaterialManager } from "./MaterialManager";
+import { ProductManager } from "./ProductManager";
 import { Icon } from "../components/ui/Icon";
 import { Brand } from "../components/ui/Brand";
 import { LangSwitch } from "../components/ui/LangSwitch";
@@ -72,7 +74,7 @@ export function Staff({ me, logout, goHome, toast }) {
         <section className="rounded-[2rem] bg-brand text-white p-5 sm:p-7 shadow-[0_6px_0_0_#0B6B3A] mb-6">
           <p className="font-display font-semibold text-white/90">{isAdmin ? "Admin" : t("Guru", "Teacher")}</p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl leading-tight">{t(`Halo, ${me.full_name || "tim Englizilla"}`, `Hello, ${me.full_name || "Englizilla team"}`)}</h1>
-          <p className="mt-2 font-semibold text-white/90">{t("Panel pengelolaan pengguna dan bank soal. Materi belajar menyusul.", "Management panel for users and the question bank. Learning materials come next.")}</p>
+          <p className="mt-2 font-semibold text-white/90">{t("Panel pengelolaan pengguna, bank soal, materi, dan produk.", "Management panel for users, questions, materials, and products.")}</p>
         </section>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -81,8 +83,8 @@ export function Staff({ me, logout, goHome, toast }) {
           ))}
         </div>
 
-        <div className="flex gap-2 mb-4" role="tablist">
-          {[["users", t("Pengguna", "Users")], ["bank", t("Bank Soal", "Question Bank")]].map(([id, label]) => (
+        <div className="flex flex-wrap gap-2 mb-4" role="tablist">
+          {[["users", t("Pengguna", "Users")], ["bank", t("Bank Soal", "Question Bank")], ["materials", t("Materi", "Materials")], ...(isAdmin ? [["products", t("Produk", "Products")]] : [])].map(([id, label]) => (
             <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className="tab">{label}</button>
           ))}
         </div>
@@ -104,6 +106,8 @@ export function Staff({ me, logout, goHome, toast }) {
         )}
 
         {tab === "bank" && <QuestionBank toast={toast} />}
+        {tab === "materials" && <MaterialManager toast={toast} />}
+        {tab === "products" && isAdmin && <ProductManager toast={toast} />}
 
         {tab === "users" && <div className="card p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">

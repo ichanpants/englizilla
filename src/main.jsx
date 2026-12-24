@@ -7,9 +7,10 @@ import { captureUtm } from "./lib/tracking";
 
 captureUtm();
 const boot = loadBoot();
-// Alamat langsung ke halaman produk: /printable/<slug>
-const pm = window.location.pathname.match(/\/printable\/([\w-]+)\/?$/);
-if (pm) { boot.view = "product"; boot.product = pm[1]; }
+// Alamat halaman produk: /printable/?p=<slug>, /printable/<slug>, atau /printable/ (daftar).
+const pm = window.location.pathname.match(/\/printable(?:\/([\w-]+))?\/?$/);
+if (pm) { boot.view = "product"; boot.product = new URLSearchParams(window.location.search).get("p") || pm[1] || null; }
+else if (boot.view === "product") boot.view = "home";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
